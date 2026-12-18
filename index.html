@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#143f2d">
+<meta name="description" content="Calcule o valor a cobrar no cartão para receber o valor líquido desejado na JN Rações.">
+<title>Calculadora de taxas | JN Rações</title>
+<style>
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#17251d;background:#f3f6f2;font-synthesis:none;--green:#165438;--dark:#143f2d;--muted:#66736b;--line:#dce3dc}
+*{box-sizing:border-box}body{margin:0;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #72b38a;outline-offset:3px}header{background:var(--dark);color:white;padding:16px 24px}.header-inner{max-width:960px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:850;letter-spacing:-.045em;font-size:1.4rem;white-space:nowrap}.brand span{color:#a6d6a7}header small{color:#c8dccb;font-size:.875rem}main{max-width:960px;margin:auto;padding:34px 24px 28px}h1{font-size:clamp(1.55rem,3vw,2.25rem);letter-spacing:-.055em;margin:0 0 8px;line-height:1.15}p.intro{margin:0 0 24px;color:var(--muted);line-height:1.5}.calculator{display:grid;grid-template-columns:1fr 1fr;background:white;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 8px 24px #183c2210}.fields,.result{padding:28px}.result{background:#f8fbf7;border-left:1px solid var(--line)}label,legend{font-size:.96rem;font-weight:650;margin:0 0 10px;display:block}.field{margin-bottom:24px}.field:last-child{margin-bottom:0}.money-input{display:flex;align-items:center;border:1.5px solid #cbd6cd;border-radius:10px;overflow:hidden;padding:0 14px;gap:12px;background:#fff}.money-input:focus-within{border-color:#46875c;box-shadow:0 0 0 3px #dcece1}.money-input span{font-weight:650;color:#65746b}.money-input input{padding:15px 0;min-width:0;width:100%;border:0;background:transparent;outline:none!important;font-size:1.5rem;font-weight:750;color:#17251d;font-variant-numeric:tabular-nums}.brands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}fieldset{border:0;margin:0;padding:0;min-width:0}.brands label{position:relative;margin:0;display:flex;align-items:center;justify-content:center;min-height:52px;border:1.5px solid #d0dbd1;border-radius:9px;font-size:clamp(.82rem,2.7vw,.95rem);cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}.brands input{position:absolute;opacity:0;width:1px;height:1px}.brands label:has(input:checked){border-color:#28744c;background:#e9f3ea;color:#174d32;box-shadow:inset 0 0 0 1px #28744c}.brands label:has(input:focus-visible){outline:3px solid #72b38a;outline-offset:2px}select{appearance:none;width:100%;min-height:52px;border:1.5px solid #cbd6cd;border-radius:10px;padding:0 40px 0 14px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%2357695b' fill='none' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center/20px;color:#17251d;font-weight:600}.caption{font-size:.95rem;color:var(--muted);font-weight:500}.total{font-size:clamp(2.2rem,5vw,3.2rem);font-weight:850;color:var(--green);margin:6px 0 22px;line-height:1.13;letter-spacing:-.055em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.line{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:9px 0;font-size:.98rem}.line span:last-child{text-align:right;font-weight:650;font-variant-numeric:tabular-nums}.fee{color:#98392f}.net{margin-top:14px;border-top:1px solid var(--line);padding:19px 0 16px;font-size:1.06rem;font-weight:750}.net span:last-child{color:var(--green);font-size:1.15rem;font-weight:800}.copy{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;background:var(--green);color:white;border:0;border-radius:10px;padding:14px 10px;font-weight:700;min-height:48px}.copy:hover{background:#0e4028}.copy:disabled{opacity:.5;cursor:not-allowed}.copy svg{width:19px;height:19px}.note{margin:14px 0 0;color:var(--muted);font-size:.82rem;line-height:1.45}.error{color:#98392f;font-size:.86rem;margin:8px 0 0;min-height:1.2em}.error:empty{display:none}details{margin-top:16px;border:1px solid var(--line);background:white;border-radius:12px}summary{cursor:pointer;font-size:.95rem;font-weight:650;padding:15px 20px;color:#345541}.tablewrap{overflow-x:auto;padding:0 12px 12px}table{border-collapse:collapse;width:100%;font-size:.86rem;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{padding:12px 10px;text-align:right;border-top:1px solid var(--line)}td:first-child,th:first-child{text-align:left}thead th{color:#28543b;background:#edf4eb}tbody tr:nth-child(even){background:#f7f9f6}footer{color:#66736b;text-align:center;font-size:.82rem;margin-top:18px}#status{margin:9px 0 0;color:var(--green);font-size:.85rem;text-align:center;min-height:1.1em}#status:empty{display:none}@media(max-width:680px){header{padding:13px 17px}.brand{font-size:1.24rem}header small{font-size:.77rem}main{padding:24px 14px}p.intro{font-size:.94rem;margin-bottom:18px}.calculator{grid-template-columns:1fr;border-radius:16px}.fields,.result{padding:21px}.result{border-left:0;border-top:1px solid var(--line)}.field{margin-bottom:20px}.total{margin-bottom:15px}.line{padding:8px 0}.net{padding:16px 0 13px}.note{font-size:.8rem}}@media(max-width:345px){.fields,.result{padding:15px}.brand{font-size:1.1rem}header small{font-size:.7rem}.brands{gap:5px}}
+</style>
+</head>
+<body>
+<header><div class="header-inner"><div class="brand">JN <span>Rações</span></div><small>Ferramenta de vendas</small></div></header>
+<main>
+<h1>Calculadora de taxas da maquineta</h1>
+<p class="intro">Informe o valor líquido que deseja receber e descubra quanto cobrar do cliente.</p>
+<section class="calculator" aria-label="Calculadora">
+<div class="fields">
+<div class="field"><label for="amount">Valor que deseja receber</label><div class="money-input"><span>R$</span><input id="amount" type="text" inputmode="decimal" value="100,00" maxlength="18" autocomplete="off" aria-describedby="error"></div><p class="error" id="error" role="alert"></p></div>
+<fieldset class="field"><legend>Bandeira do cartão</legend><div class="brands"><label><input type="radio" name="brand" value="Visa" checked>Visa</label><label><input type="radio" name="brand" value="Master">Master</label><label><input type="radio" name="brand" value="Elo">Elo</label><label><input type="radio" name="brand" value="Amex">Amex</label></div></fieldset>
+<div class="field"><label for="payment">Forma de pagamento</label><select id="payment"></select></div>
+</div>
+<div class="result" aria-live="polite">
+<div class="caption">Valor a cobrar do cliente</div>
+<div class="total" id="total">R$ 103,52</div>
+<div class="line"><span>Taxa da maquineta</span><span id="rate">3,40%</span></div>
+<div class="line"><span>Valor da taxa</span><span class="fee" id="fee">R$ 3,52</span></div>
+<div class="line" id="installmentLine"><span>Parcelamento aproximado</span><span id="installment">2x de R$ 51,76</span></div>
+<div class="line net"><span>Você recebe</span><span id="net">R$ 100,00</span></div>
+<button class="copy" id="copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copiar valor a cobrar</span></button>
+<div id="status" role="status"></div>
+<p class="note">Valores estimados conforme as taxas da tabela. O arredondamento da maquineta pode variar alguns centavos.</p>
+</div>
+</section>
+<details><summary>Consultar tabela de taxas</summary><div class="tablewrap"><table><thead><tr><th scope="col">Pagamento</th><th scope="col">Visa</th><th scope="col">Master</th><th scope="col">Elo</th><th scope="col">Amex</th></tr></thead><tbody id="ratesBody"></tbody></table></div></details>
+<footer>JN Rações</footer>
+</main>
+<script src="calculator.js"></script>
+</body>
+</html>
